@@ -1,0 +1,17 @@
+import express from 'express';
+import cors from 'cors';
+import dotenv from 'dotenv';
+import { itemsRouter } from './routes/itemsRoutes.js';
+import { movementsRouter } from './routes/movementsRoutes.js';
+
+dotenv.config();
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+app.get('/', (req, res) => res.send('Inventory Tracker API Running'));
+app.use('/api/items', itemsRouter);
+app.use('/api/movements', movementsRouter);
+
+const PORT = process.env.PORT || 4000;
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
